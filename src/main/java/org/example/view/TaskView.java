@@ -19,7 +19,6 @@ public interface TaskView {
 
     void printRemove(Task task);
 
-    // ВЫВОДИМ СООБЩЕНИЕ ПОТОМ СПИСОК, ПОТОМУ ЧТО ТАМ МОЖЕТ БЫТЬ ТАКОЕ ЧТО СТРАНИЦА ПОСЛЕДНЯЯ ИЛИ ПЕРВАЯ И ВПЕРЕД-НАЗАД НЕ ПОЙТИ
     void printList(Page<Task> taskList);
 
     void printException(Exception e);

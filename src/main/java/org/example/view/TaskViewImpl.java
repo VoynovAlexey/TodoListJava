@@ -16,13 +16,13 @@ import java.util.Arrays;
  */
 public class TaskViewImpl implements TaskView {
 
-    private final PrintStream out;  // Добавлено
+    private final PrintStream out;
 
     public TaskViewImpl() {
         this(System.out);
     }
 
-    public TaskViewImpl(PrintStream out) {  // Добавлено
+    public TaskViewImpl(PrintStream out) {
         this.out = out;
     }
 
