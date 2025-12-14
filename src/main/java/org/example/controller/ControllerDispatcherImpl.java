@@ -71,7 +71,7 @@ public class ControllerDispatcherImpl implements ControllerDispatcher {
                 view.printRemove(controller.remove(inputList));
                 break;
             case "list":
-                evaluateList(controller.list(inputList, currentPage));
+                evaluateList(controller.list(currentPage));
                 break;
             case "filter":
                 evaluateList(controller.filter(inputList, currentPage));

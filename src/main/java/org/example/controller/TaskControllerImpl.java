@@ -5,7 +5,6 @@ import org.example.dto.*;
 import org.example.entity.Status;
 import org.example.entity.Task;
 import org.example.exception.RequiredTaskParamsException;
-import org.example.exception.WrongDateException;
 import org.example.exception.WrongDateFormatException;
 import org.example.service.TaskService;
 import org.example.utils.EnumUtils;
@@ -65,9 +64,10 @@ public class TaskControllerImpl implements TaskController {
     public Task remove(List<String> inputList) {
         return taskService.deleteById(Long.parseLong(inputList.get(1)));
     }
+
 //    list
     @Override
-    public Page<Task> list(List<String> inputList, int currentPage) {
+    public Page<Task> list(int currentPage) {
         return taskService.getAll(currentPage);
     }
 

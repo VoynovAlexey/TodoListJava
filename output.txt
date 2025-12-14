@@ -1,23 +1,23 @@
 > add Buy_groceries Need_to_buy_milk_and_bread 15.12.2025
-Create task: id=1, name='Buy_groceries', description='Need_to_buy_milk_and_bread', expiryDate=2025-12-15, status=TODO
+Create task: Task(id=1, name=Buy_groceries, description=Need_to_buy_milk_and_bread, expiryDate=2025-12-15, status=TODO)
 > add Finish_homework Complete_math_exercises 18.12.2025
-Create task: id=2, name='Finish_homework', description='Complete_math_exercises', expiryDate=2025-12-18, status=TODO
+Create task: Task(id=2, name=Finish_homework, description=Complete_math_exercises, expiryDate=2025-12-18, status=TODO)
 > add Call_mom Wish_her_happy_birthday 20.12.2025
-Create task: id=3, name='Call_mom', description='Wish_her_happy_birthday', expiryDate=2025-12-20, status=TODO
+Create task: Task(id=3, name=Call_mom, description=Wish_her_happy_birthday, expiryDate=2025-12-20, status=TODO)
 > add Fix_bug Fix_pagination_in_task_manager 22.12.2025
-Create task: id=4, name='Fix_bug', description='Fix_pagination_in_task_manager', expiryDate=2025-12-22, status=TODO
+Create task: Task(id=4, name=Fix_bug, description=Fix_pagination_in_task_manager, expiryDate=2025-12-22, status=TODO)
 > add Read_book Read_Clean_Code_chapter_5 25.12.2025
-Create task: id=5, name='Read_book', description='Read_Clean_Code_chapter_5', expiryDate=2025-12-25, status=TODO
+Create task: Task(id=5, name=Read_book, description=Read_Clean_Code_chapter_5, expiryDate=2025-12-25, status=TODO)
 > add Workout Go_to_gym_for_cardio 16.12.2025
-Create task: id=6, name='Workout', description='Go_to_gym_for_cardio', expiryDate=2025-12-16, status=TODO
+Create task: Task(id=6, name=Workout, description=Go_to_gym_for_cardio, expiryDate=2025-12-16, status=TODO)
 > add Pay_bills Pay_electricity_and_internet 14.12.2025
-Create task: id=7, name='Pay_bills', description='Pay_electricity_and_internet', expiryDate=2025-12-14, status=TODO
+Create task: Task(id=7, name=Pay_bills, description=Pay_electricity_and_internet, expiryDate=2025-12-14, status=TODO)
 > add Write_report Write_quarterly_report 30.12.2025
-Create task: id=8, name='Write_report', description='Write_quarterly_report', expiryDate=2025-12-30, status=TODO
+Create task: Task(id=8, name=Write_report, description=Write_quarterly_report, expiryDate=2025-12-30, status=TODO)
 > add Clean_room Deep_clean_and_organize 17.12.2025
-Create task: id=9, name='Clean_room', description='Deep_clean_and_organize', expiryDate=2025-12-17, status=TODO
+Create task: Task(id=9, name=Clean_room, description=Deep_clean_and_organize, expiryDate=2025-12-17, status=TODO)
 > add Dentist_appointment Regular_checkup 19.12.2025
-Create task: id=10, name='Dentist_appointment', description='Regular_checkup', expiryDate=2025-12-19, status=TODO
+Create task: Task(id=10, name=Dentist_appointment, description=Regular_checkup, expiryDate=2025-12-19, status=TODO)
 > list
 ID    Name                 Description                    Expiry Date     Status         
 ------------------------------------------------------------------------------------------
@@ -32,13 +32,13 @@ ID    Name                 Description                    Expiry Date     Status
 9     Clean_room           Deep_clean_and_organize        17.12.2025      TODO           
 10    Dentist_appointment  Regular_checkup                19.12.2025      TODO           
 > edit 1 s=IN_PROGRESS
-Update task: id=1, name='Buy_groceries', description='Need_to_buy_milk_and_bread', expiryDate=2025-12-15, status=IN_PROGRESS
+Update task: Task(id=1, name=Buy_groceries, description=Need_to_buy_milk_and_bread, expiryDate=2025-12-15, status=IN_PROGRESS)
 > edit 2 n=Finish_all_homework d=Complete_math_and_physics s=IN_PROGRESS
-Update task: id=2, name='Finish_all_homework', description='Complete_math_and_physics', expiryDate=2025-12-18, status=IN_PROGRESS
+Update task: Task(id=2, name=Finish_all_homework, description=Complete_math_and_physics, expiryDate=2025-12-18, status=IN_PROGRESS)
 > edit 3 e=21.12.2025
-Update task: id=3, name='Call_mom', description='Wish_her_happy_birthday', expiryDate=2025-12-21, status=TODO
+Update task: Task(id=3, name=Call_mom, description=Wish_her_happy_birthday, expiryDate=2025-12-21, status=TODO)
 > edit 4 n=Fix_critical_bug d=Fix_pagination_bug_urgently e=15.12.2025 s=IN_PROGRESS
-Update task: id=4, name='Fix_critical_bug', description='Fix_pagination_bug_urgently', expiryDate=2025-12-15, status=IN_PROGRESS
+Update task: Task(id=4, name=Fix_critical_bug, description=Fix_pagination_bug_urgently, expiryDate=2025-12-15, status=IN_PROGRESS)
 > list
 ID    Name                 Description                    Expiry Date     Status         
 ------------------------------------------------------------------------------------------
@@ -192,9 +192,9 @@ ID    Name                 Description                    Expiry Date     Status
 9     Clean_room           Deep_clean_and_organize        17.12.2025      TODO           
 10    Dentist_appointment  Regular_checkup                19.12.2025      TODO           
 > remove 1
-Remove task:id=1, name='Buy_groceries', description='Need_to_buy_milk_and_bread', expiryDate=2025-12-15, status=IN_PROGRESS
+Remove task:Task(id=1, name=Buy_groceries, description=Need_to_buy_milk_and_bread, expiryDate=2025-12-15, status=IN_PROGRESS)
 > remove 2
-Remove task:id=2, name='Finish_all_homework', description='Complete_math_and_physics', expiryDate=2025-12-18, status=IN_PROGRESS
+Remove task:Task(id=2, name=Finish_all_homework, description=Complete_math_and_physics, expiryDate=2025-12-18, status=IN_PROGRESS)
 > list
 ID    Name                 Description                    Expiry Date     Status         
 ------------------------------------------------------------------------------------------
@@ -215,7 +215,7 @@ WrongDateFormatException: Date format expected to be dd.mm.yyyy but got 2025-12-
 > edit 3 s=INVALID_STATUS
 RequiredTaskParamsException: task expected filter way to be one of required values, but got: INVALID_STATUS
 > add Urgent_task This_is_urgent 20.12.2025
-Create task: id=11, name='Urgent_task', description='This_is_urgent', expiryDate=2025-12-20, status=TODO
+Create task: Task(id=11, name=Urgent_task, description=This_is_urgent, expiryDate=2025-12-20, status=TODO)
 > list
 ID    Name                 Description                    Expiry Date     Status         
 ------------------------------------------------------------------------------------------
@@ -229,13 +229,13 @@ ID    Name                 Description                    Expiry Date     Status
 10    Dentist_appointment  Regular_checkup                19.12.2025      TODO           
 11    Urgent_task          This_is_urgent                 20.12.2025      TODO           
 > edit 3 s=DONE
-Update task: id=3, name='Call_mom', description='Wish_her_happy_birthday', expiryDate=2025-12-21, status=DONE
+Update task: Task(id=3, name=Call_mom, description=Wish_her_happy_birthday, expiryDate=2025-12-21, status=DONE)
 > edit 5 s=DONE
-Update task: id=5, name='Read_book', description='Read_Clean_Code_chapter_5', expiryDate=2025-12-25, status=DONE
+Update task: Task(id=5, name=Read_book, description=Read_Clean_Code_chapter_5, expiryDate=2025-12-25, status=DONE)
 > edit 6 s=IN_PROGRESS
-Update task: id=6, name='Workout', description='Go_to_gym_for_cardio', expiryDate=2025-12-16, status=IN_PROGRESS
+Update task: Task(id=6, name=Workout, description=Go_to_gym_for_cardio, expiryDate=2025-12-16, status=IN_PROGRESS)
 > edit 7 s=DONE
-Update task: id=7, name='Pay_bills', description='Pay_electricity_and_internet', expiryDate=2025-12-14, status=DONE
+Update task: Task(id=7, name=Pay_bills, description=Pay_electricity_and_internet, expiryDate=2025-12-14, status=DONE)
 > filter DONE
 ID    Name                 Description                    Expiry Date     Status         
 ------------------------------------------------------------------------------------------

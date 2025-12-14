@@ -18,7 +18,7 @@ public interface TaskController {
 
     Task remove(List<String> inputList);
 
-    Page<Task> list(List<String> inputList, int currentPage);
+    Page<Task> list(int currentPage);
 
     Page<Task> filter(List<String> inputList, int currentPage);
 

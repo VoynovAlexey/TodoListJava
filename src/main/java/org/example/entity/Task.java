@@ -5,7 +5,6 @@ import org.example.dto.CreateTaskDto;
 import org.example.dto.UpdateTaskDto;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 /**
  * TODO Class Description
@@ -17,27 +16,14 @@ import java.util.Objects;
 @NoArgsConstructor
 @Getter
 @Setter
+@EqualsAndHashCode
+@ToString
 public class Task implements Cloneable {
 
     private Long id;
     private String name;
     private String description;
     private LocalDate expiryDate;
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Task task = (Task) o;
-        return Objects.equals(id, task.id) && Objects.equals(name, task.name) && Objects.equals(description, task.description) && Objects.equals(expiryDate, task.expiryDate) && status == task.status;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name, description, expiryDate, status);
-    }
-
     private Status status;
 
     public Task(Task other) {
@@ -62,14 +48,5 @@ public class Task implements Cloneable {
 
     public Task clone()  {
         return new Task(this);
-    }
-
-    @Override
-    public String toString() {
-        return  "id=" + id +
-                ", name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", expiryDate=" + expiryDate +
-                ", status=" + status;
     }
 }
