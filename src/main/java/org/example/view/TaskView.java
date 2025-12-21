@@ -1,6 +1,7 @@
 package org.example.view;
 
 import org.example.dto.Page;
+import org.example.dto.TaskDto;
 import org.example.entity.Task;
 
 
@@ -13,13 +14,13 @@ import org.example.entity.Task;
 public interface TaskView {
     void printWrongInput();
 
-    void printCreated(Task task);
+    void printCreated(TaskDto task);
 
-    void printUpdate(Task task);
+    void printUpdate(TaskDto task);
 
-    void printRemove(Task task);
+    void printRemove(TaskDto task);
 
-    void printList(Page<Task> taskList);
+    void printList(Page<TaskDto> taskList);
 
     void printException(Exception e);
 

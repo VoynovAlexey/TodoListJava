@@ -1,5 +1,6 @@
 package org.example.repository;
 
+import org.example.dto.TaskDto;
 import org.example.entity.Task;
 import org.example.exception.NoSuchTaskException;
 
@@ -24,59 +25,53 @@ public class TaskRepositoryImpl implements TaskRepository {
      * Копируем чтобы случайно не поменять объект в хранилище
      */
     @Override
-    public Task save(Task task) {
+    public TaskDto save(Task task) {
         long id = nextId++;
         task.setId(id);
         taskMap.put(id, task);
-        return task.clone();
+        return new TaskDto(task);
     }
 
     @Override
-    public Task getById(long id) {
-        checkTaskExists(id);
-        return taskMap.get(id);
+    public TaskDto getById(long id) {
+        return new TaskDto(getTaskById(id));
     }
 
     @Override
-    public List<Task> getAll(Predicate<Task> filter, Comparator<Task> sort, int limit, int offset) {
+    public List<TaskDto> getAll(Predicate<Task> filter, Comparator<Task> sort, int limit, int offset) {
         return taskMap.values()
                 .stream()
+                .filter(t -> t.getStatus() != null && t.getExpiryDate() == null)
                 .filter(filter::test)
                 .sorted(sort::compare)
                 .skip(offset)
                 .limit(limit)
+                .map(TaskDto::new)
                 .toList();
     }
 
     @Override
-    public Task update(long id, Task task) {
+    public TaskDto update(long id, TaskDto updateTaskDto) {
         checkTaskExists(id);
-        Task taskBeforeUpdate = getById(id);
-
-        if (task.getName() != null) {
-            taskBeforeUpdate.setName(task.getName());
-        }
-        if (task.getDescription() != null) {
-            taskBeforeUpdate.setDescription(task.getDescription());
-        }
-        if (task.getExpiryDate() != null) {
-            taskBeforeUpdate.setExpiryDate(task.getExpiryDate());
-        }
-        if (task.getStatus() != null) {
-            taskBeforeUpdate.setStatus(task.getStatus());
-        }
-        return taskBeforeUpdate.clone();
+        Task task = getTaskById(id);
+        task.update(updateTaskDto);
+        return updateTaskDto;
     }
 
     @Override
-    public Task deleteById(long id) {
+    public TaskDto deleteById(long id) {
         checkTaskExists(id);
-        return taskMap.remove(id);
+        return new TaskDto(taskMap.remove(id));
     }
 
     @Override
     public int count() {
         return taskMap.size();
+    }
+
+    private Task getTaskById(long id ) {
+        checkTaskExists(id);
+        return taskMap.get(id);
     }
 
     private void checkTaskExists(Long id) {

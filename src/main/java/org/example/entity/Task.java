@@ -2,6 +2,7 @@ package org.example.entity;
 
 import lombok.*;
 import org.example.dto.CreateTaskDto;
+import org.example.dto.TaskDto;
 import org.example.dto.UpdateTaskDto;
 
 import java.time.LocalDate;
@@ -26,10 +27,6 @@ public class Task implements Cloneable {
     private LocalDate expiryDate;
     private Status status;
 
-    public Task(Task other) {
-        this(other.getId(), other.getName(), other.getDescription(), other.getExpiryDate(), other.getStatus());
-    }
-
     public Task(CreateTaskDto createTaskDto) {
         this.name = createTaskDto.name();
         this.description = createTaskDto.description();
@@ -39,14 +36,18 @@ public class Task implements Cloneable {
     }
 
     public Task(UpdateTaskDto updateTaskDto) {
-        this.name = updateTaskDto.name();
-        this.description = updateTaskDto.description();
-        this.expiryDate = updateTaskDto.expiryDate();
-        this.status = updateTaskDto.status();
+        this.name = updateTaskDto.name().get();
+        this.description = updateTaskDto.description().get();
+        this.expiryDate = updateTaskDto.expiryDate().get();
+        this.status = updateTaskDto.status().get();
         this.id = updateTaskDto.id();
     }
 
-    public Task clone()  {
-        return new Task(this);
+    public void update(TaskDto taskDto) {
+        this.id = taskDto.id();
+        this.name = taskDto.name();
+        this.description = taskDto.description();
+        this.expiryDate = taskDto.expiryDate();
+        this.status = taskDto.status();
     }
 }

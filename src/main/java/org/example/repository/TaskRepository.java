@@ -1,6 +1,6 @@
 package org.example.repository;
 
-import org.example.dto.Page;
+import org.example.dto.TaskDto;
 import org.example.entity.Task;
 
 import java.util.Comparator;
@@ -15,15 +15,15 @@ import java.util.function.Predicate;
  */
 public interface TaskRepository {
 
-    Task save(Task task);
+    TaskDto save(Task task);
 
-    List<Task> getAll(Predicate<Task> filter, Comparator<Task> sort, int limit, int offset);
+    List<TaskDto> getAll(Predicate<Task> filter, Comparator<Task> sort, int limit, int offset);
 
-    Task getById(long id);
+    TaskDto getById(long id);
 
-    Task update(long id, Task task);
+    TaskDto update(long id, TaskDto updateTaskDto);
 
-    Task deleteById(long id);
+    TaskDto deleteById(long id);
 
     int count();
 }

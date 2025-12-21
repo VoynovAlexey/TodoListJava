@@ -2,7 +2,7 @@ package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.dto.Page;
-import org.example.entity.Task;
+import org.example.dto.TaskDto;
 import org.example.view.TaskView;
 
 import java.io.InputStream;
@@ -101,7 +101,7 @@ public class ControllerDispatcherImpl implements ControllerDispatcher {
         }
     }
 
-    private void evaluateList(Page<Task> taskPage) {
+    private void evaluateList(Page<TaskDto> taskPage) {
         currentPage = taskPage.pageNumber();
         view.printList(taskPage);
     }

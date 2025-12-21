@@ -4,6 +4,7 @@ import lombok.Builder;
 import org.example.entity.Status;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 /**
  * TODO Class Description
@@ -14,8 +15,8 @@ import java.time.LocalDate;
 @Builder
 public record UpdateTaskDto(
         Long id,
-        String name,
-        String description,
-        LocalDate expiryDate,
-        Status status
+        Optional<String> name,
+        Optional<String> description,
+        Optional<LocalDate> expiryDate,
+        Optional<Status> status
 ) {};

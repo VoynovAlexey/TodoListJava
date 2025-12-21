@@ -1,16 +1,16 @@
 # ============================================
 # ТЕСТ 1: Создание задач (add)
 # ============================================
-add Buy_groceries Need_to_buy_milk_and_bread 15.12.2025
-add Finish_homework Complete_math_exercises 18.12.2025
-add Call_mom Wish_her_happy_birthday 20.12.2025
-add Fix_bug Fix_pagination_in_task_manager 22.12.2025
+add Buy_groceries Need_to_buy_milk_and_bread 25.12.2025
+add Finish_homework Complete_math_exercises 26.12.2025
+add Call_mom Wish_her_happy_birthday 27.12.2025
+add Fix_bug Fix_pagination_in_task_manager 30.12.2025
 add Read_book Read_Clean_Code_chapter_5 25.12.2025
-add Workout Go_to_gym_for_cardio 16.12.2025
-add Pay_bills Pay_electricity_and_internet 14.12.2025
-add Write_report Write_quarterly_report 30.12.2025
-add Clean_room Deep_clean_and_organize 17.12.2025
-add Dentist_appointment Regular_checkup 19.12.2025
+add Workout Go_to_gym_for_cardio 25.12.2025
+add Pay_bills Pay_electricity_and_internet 28.12.2025
+add Write_report Write_quarterly_report 31.12.2025
+add Clean_room Deep_clean_and_organize 27.12.2025
+add Dentist_appointment Regular_checkup 29.12.2025
 
 # ============================================
 # ТЕСТ 2: Просмотр списка (list)
@@ -25,12 +25,13 @@ edit 1 s=IN_PROGRESS
 
 # Обновление нескольких полей
 edit 2 n=Finish_all_homework d=Complete_math_and_physics s=IN_PROGRESS
+edit 2 n=Finish_all_homework d=Complete_math_and_physics s=
 
 # Обновление даты
 edit 3 e=21.12.2025
 
 # Обновление всех полей
-edit 4 n=Fix_critical_bug d=Fix_pagination_bug_urgently e=15.12.2025 s=IN_PROGRESS
+edit 4 n=Fix_critical_bug d=Fix_pagination_bug_urgently e=29.12.2025 s=IN_PROGRESS
 
 list
 

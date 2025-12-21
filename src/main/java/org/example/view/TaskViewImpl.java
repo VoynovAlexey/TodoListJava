@@ -1,7 +1,7 @@
 package org.example.view;
 
 import org.example.dto.Page;
-import org.example.entity.Task;
+import org.example.dto.TaskDto;
 import org.example.exception.TaskException;
 
 import java.io.PrintStream;
@@ -27,35 +27,35 @@ public class TaskViewImpl implements TaskView {
     }
 
     @Override
-    public void printCreated(Task task) {
+    public void printCreated(TaskDto task) {
         out.println("Create task: " + task);
     }
 
     @Override
-    public void printUpdate(Task task) {
+    public void printUpdate(TaskDto task) {
         out.println("Update task: " + task);
     }
 
     @Override
-    public void printRemove(Task task) {
+    public void printRemove(TaskDto task) {
         out.println("Remove task:" + task);
     }
 
     @Override
-    public void printList(Page<Task> taskPage) {
+    public void printList(Page<TaskDto> taskPage) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
         String headerFormat = "%-5s %-20s %-30s %-15s %-15s%n";
         String rowFormat = "%-5d %-20s %-30s %-15s %-15s%n";
         out.format(headerFormat, "ID", "Name", "Description", "Expiry Date", "Status");
         out.println("-".repeat(90));
 
-        for (Task task : taskPage.value()) {
+        for (TaskDto task : taskPage.value()) {
             out.format(rowFormat,
-                    task.getId(),
-                    truncate(task.getName(), 20),
-                    truncate(task.getDescription(), 30),
-                    task.getExpiryDate().format(formatter),
-                    task.getStatus()
+                    task.id(),
+                    truncate(task.name(), 20),
+                    truncate(task.description(), 30),
+                    task.expiryDate() == null ? null : task.expiryDate().format(formatter),
+                    task.status()
             );
         }
     }
@@ -64,9 +64,11 @@ public class TaskViewImpl implements TaskView {
     public void printException(Exception e) {
         if (e instanceof TaskException) {
             out.println(e.getClass().getSimpleName() + ": " + e.getMessage());
+//            e.printStackTrace();
         } else {
             out.println(e.getClass().getSimpleName() + ": " + e.getMessage());
             out.println(Arrays.toString( e.getStackTrace()));
+            e.printStackTrace();
         }
     }
 

@@ -1,9 +1,6 @@
 package org.example.service;
 
-import org.example.dto.CreateTaskDto;
-import org.example.dto.FilterTaskDto;
-import org.example.dto.Page;
-import org.example.dto.UpdateTaskDto;
+import org.example.dto.*;
 import org.example.entity.Task;
 
 
@@ -15,13 +12,13 @@ import org.example.entity.Task;
  */
 public interface TaskService {
 
-    Task save(CreateTaskDto createTaskDto);
+    TaskDto save(CreateTaskDto createTaskDto);
 
-    Task update(UpdateTaskDto updateTaskDto);
+    TaskDto update(UpdateTaskDto updateTaskDto);
 
-    Page<Task> filter(FilterTaskDto filterTaskDto, int pageNumber);
+    Page<TaskDto> filter(FilterTaskDto filterTaskDto, int pageNumber);
 
-    Page<Task> getAll(int pageNumber);
+    Page<TaskDto> getAll(int pageNumber);
 
-    Task deleteById(long id);
+    TaskDto deleteById(long id);
 }

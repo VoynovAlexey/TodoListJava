@@ -27,7 +27,7 @@ public class TaskServiceImpl implements TaskService {
     private final TaskRepository taskRepository;
     private final int pageSize;
 
-    public Task save(CreateTaskDto createTaskDto) {
+    public TaskDto save(CreateTaskDto createTaskDto) {
         if (createTaskDto.name().isEmpty() || createTaskDto.name().isBlank()) {
             throw new RequiredTaskParamsException("name");
         }
@@ -41,18 +41,29 @@ public class TaskServiceImpl implements TaskService {
         return taskRepository.save(task);
     }
 
-    public Task update(UpdateTaskDto updateTaskDto) {
+    public TaskDto update(UpdateTaskDto updateTaskDto) {
         if (updateTaskDto.id() == null) {
             throw new UnableToFindTaskException();
         }
-        if (updateTaskDto.expiryDate() != null && updateTaskDto.expiryDate().isBefore(LocalDate.now())) {
-            throw new WrongDateException(updateTaskDto.expiryDate());
+        if (updateTaskDto.expiryDate() != null &&
+                updateTaskDto.expiryDate().isPresent() &&
+                updateTaskDto.expiryDate().get().isBefore(LocalDate.now())
+        ) {
+            throw new WrongDateException(updateTaskDto.expiryDate().get());
         }
-        return taskRepository.update(updateTaskDto.id(), new Task(updateTaskDto));
+        TaskDto taskDto = taskRepository.getById(updateTaskDto.id());
+
+        TaskDto.TaskDtoBuilder updatedTask = TaskDto.builder();
+
+        updatedTask.name(updateTaskDto.name() == null ? taskDto.name() : updateTaskDto.name().orElse(null));
+        updatedTask.description(updateTaskDto.description() == null ? taskDto.description() : updateTaskDto.description().orElse(null));
+        updatedTask.expiryDate(updateTaskDto.expiryDate() == null ? taskDto.expiryDate() : updateTaskDto.expiryDate().orElse(null));
+        updatedTask.status(updateTaskDto.status() == null ? taskDto.status() : updateTaskDto.status().orElse(null));
+        return taskRepository.update(updateTaskDto.id(), updatedTask.build());
     }
 
-    public Page<Task> filter(FilterTaskDto filterTaskDto, int pageNumber) {
-        Comparator<Task> comparator = Comparator.comparing(Task::getId);
+    public Page<TaskDto> filter(FilterTaskDto filterTaskDto, int pageNumber) {
+        Comparator<Task> comparator = Comparator.comparing((Task t) -> t.getId() == null ? 0L : t.getId());
         Predicate<Task> filterPredicate = x -> true;
         // филтруем по статусу
         if (filterTaskDto.status() != null && filterTaskDto.status() != Status.NO_STATUS) {
@@ -63,10 +74,10 @@ public class TaskServiceImpl implements TaskService {
             SortTaskDto sortTaskDto = filterTaskDto.sortTaskDto();
             // по статусу
             if (sortTaskDto.filterField() == FilterField.STATUS) {
-                comparator = Comparator.comparing(Task::getStatus);
+                comparator = Comparator.nullsLast(Comparator.comparing(Task::getStatus));
                 // или по дате завершения
             } else if(sortTaskDto.filterField() == FilterField.EXPIRY_DATE) {
-                comparator = Comparator.comparing(Task::getExpiryDate);
+                comparator = Comparator.nullsLast(Comparator.comparing(Task::getExpiryDate));
             }
             // если надо фильтрацию в обратном порядке
             if (sortTaskDto.filterType() == FilterType.DESC) {
@@ -81,16 +92,16 @@ public class TaskServiceImpl implements TaskService {
         } else if (pageNumber > totalPageCount) {
             pageNumber = totalPageCount - 1;
         }
-        List<Task> tasks =
+        List<TaskDto> tasks =
                 taskRepository.getAll(filterPredicate, comparator, pageSize, pageSize * pageNumber);
         return new Page<>(pageNumber, tasks);
     }
 
-    public Page<Task> getAll(int pageNumber) {
+    public Page<TaskDto> getAll(int pageNumber) {
         return filter(new FilterTaskDto(Status.NO_STATUS, null), pageNumber);
     }
 
-    public Task deleteById(long id) {
+    public TaskDto deleteById(long id) {
         return taskRepository.deleteById(id);
     }
 }

@@ -1,7 +1,7 @@
 package org.example.controller;
 
 import org.example.dto.Page;
-import org.example.entity.Task;
+import org.example.dto.TaskDto;
 
 import java.util.List;
 
@@ -12,15 +12,15 @@ import java.util.List;
  * @since 12.12.2025
  */
 public interface TaskController {
-    Task add(List<String> inputList);
+    TaskDto add(List<String> inputList);
 
-    Task update(List<String> inputList);
+    TaskDto update(List<String> inputList);
 
-    Task remove(List<String> inputList);
+    TaskDto remove(List<String> inputList);
 
-    Page<Task> list(int currentPage);
+    Page<TaskDto> list(int currentPage);
 
-    Page<Task> filter(List<String> inputList, int currentPage);
+    Page<TaskDto> filter(List<String> inputList, int currentPage);
 
-    Page<Task> sort(List<String> inputList, int currentPage);
+    Page<TaskDto> sort(List<String> inputList, int currentPage);
 }
