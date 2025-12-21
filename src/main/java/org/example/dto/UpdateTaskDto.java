@@ -2,6 +2,7 @@ package org.example.dto;
 
 import lombok.Builder;
 import org.example.entity.Status;
+import org.example.utils.FieldWrapper;
 
 import java.time.LocalDate;
 import java.util.Optional;
@@ -15,8 +16,8 @@ import java.util.Optional;
 @Builder
 public record UpdateTaskDto(
         Long id,
-        Optional<String> name,
-        Optional<String> description,
-        Optional<LocalDate> expiryDate,
-        Optional<Status> status
+        FieldWrapper<String> name,
+        FieldWrapper<String> description,
+        FieldWrapper<LocalDate> expiryDate,
+        FieldWrapper<Status> status
 ) {};

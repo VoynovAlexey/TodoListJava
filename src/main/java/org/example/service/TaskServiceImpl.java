@@ -46,19 +46,19 @@ public class TaskServiceImpl implements TaskService {
             throw new UnableToFindTaskException();
         }
         if (updateTaskDto.expiryDate() != null &&
-                updateTaskDto.expiryDate().isPresent() &&
-                updateTaskDto.expiryDate().get().isBefore(LocalDate.now())
+                updateTaskDto.expiryDate().getValue() != null &&
+                updateTaskDto.expiryDate().getValue().isBefore(LocalDate.now())
         ) {
-            throw new WrongDateException(updateTaskDto.expiryDate().get());
+            throw new WrongDateException(updateTaskDto.expiryDate().getValue());
         }
         TaskDto taskDto = taskRepository.getById(updateTaskDto.id());
 
         TaskDto.TaskDtoBuilder updatedTask = TaskDto.builder();
 
-        updatedTask.name(updateTaskDto.name() == null ? taskDto.name() : updateTaskDto.name().orElse(null));
-        updatedTask.description(updateTaskDto.description() == null ? taskDto.description() : updateTaskDto.description().orElse(null));
-        updatedTask.expiryDate(updateTaskDto.expiryDate() == null ? taskDto.expiryDate() : updateTaskDto.expiryDate().orElse(null));
-        updatedTask.status(updateTaskDto.status() == null ? taskDto.status() : updateTaskDto.status().orElse(null));
+        updatedTask.name(updateTaskDto.name() == null ? taskDto.name() : updateTaskDto.name().getValue());
+        updatedTask.description(updateTaskDto.description() == null ? taskDto.description() : updateTaskDto.description().getValue());
+        updatedTask.expiryDate(updateTaskDto.expiryDate() == null ? taskDto.expiryDate() : updateTaskDto.expiryDate().getValue());
+        updatedTask.status(updateTaskDto.status() == null ? taskDto.status() : updateTaskDto.status().getValue());
         return taskRepository.update(updateTaskDto.id(), updatedTask.build());
     }
 

@@ -36,10 +36,10 @@ public class Task implements Cloneable {
     }
 
     public Task(UpdateTaskDto updateTaskDto) {
-        this.name = updateTaskDto.name().get();
-        this.description = updateTaskDto.description().get();
-        this.expiryDate = updateTaskDto.expiryDate().get();
-        this.status = updateTaskDto.status().get();
+        this.name = updateTaskDto.name().getValue();
+        this.description = updateTaskDto.description().getValue();
+        this.expiryDate = updateTaskDto.expiryDate().getValue();
+        this.status = updateTaskDto.status().getValue();
         this.id = updateTaskDto.id();
     }
 

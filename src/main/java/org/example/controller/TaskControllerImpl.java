@@ -7,6 +7,7 @@ import org.example.exception.RequiredTaskParamsException;
 import org.example.exception.WrongDateFormatException;
 import org.example.service.TaskService;
 import org.example.utils.EnumUtils;
+import org.example.utils.FieldWrapper;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -54,15 +55,15 @@ public class TaskControllerImpl implements TaskController {
                 .filter(pair -> pair.length == 2)
                 .collect(Collectors.toMap(
                         pair -> pair[0],
-                        pair -> pair[1]//.isEmpty() ? null : pair[1] // если введено n= d=...
+                        pair -> pair[1] // если введено n= d=...
                 ));
         FIELD_LIST.stream().forEach(field -> {
-            Optional<String> value = Optional.ofNullable(configMap.get(field));
+            FieldWrapper<String> value = FieldWrapper.of(configMap.get(field));
             switch (field) {
                 case NAME -> builder.name(value);
                 case DESCRIPTION -> builder.description(value);
-                case EXPIRY_DATE -> builder.expiryDate(value.map(this::parseLocalDate));
-                case STATUS -> builder.status(value.map(v -> getEnumValue(Status.class, v)));
+                case EXPIRY_DATE -> builder.expiryDate(parseLocalDateWrapper(value));
+                case STATUS -> builder.status(getEnumValueWrapper(Status.class, value));
             }
         });
         return taskService.update(builder.build());
@@ -120,6 +121,10 @@ public class TaskControllerImpl implements TaskController {
                 .orElseThrow(() -> new RequiredTaskParamsException("filter way", value));
     }
 
+    private <E extends Enum<E>> FieldWrapper<E> getEnumValueWrapper(Class<E> enumClass, FieldWrapper<String> value) {
+        return FieldWrapper.of(getEnumValue(enumClass, value.getValue()));
+    }
+
     private LocalDate parseLocalDate(String localDateString) {
         if (localDateString == null) {
             return null;
@@ -129,6 +134,11 @@ public class TaskControllerImpl implements TaskController {
         } catch (DateTimeParseException e) {
             throw new WrongDateFormatException(localDateString);
         }
+    }
+
+
+    private FieldWrapper<LocalDate> parseLocalDateWrapper(FieldWrapper<String> localDateString) {
+        return FieldWrapper.of(parseLocalDate(localDateString.getValue()));
     }
 
 
