@@ -1,5 +1,7 @@
 # 📝 TODO приложение (Pet Project)
 
+![Tests](https://github.com/VoynovAlexey/TodoListJava/actions/workflows/tests.yml/badge.svg)
+
 ## Описание проекта
 
 В этом проекте вы реализуете простое консольное приложение для управления списком задач (TODO list).  

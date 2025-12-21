@@ -1,0 +1,128 @@
+> add Buy_groceries Need_to_buy_milk_and_bread 25.12.2025
+Create task: TaskDto[id=1, name=Buy_groceries, description=Need_to_buy_milk_and_bread, expiryDate=2025-12-25, status=TODO]
+> add Finish_homework Complete_math_exercises 26.12.2025
+Create task: TaskDto[id=2, name=Finish_homework, description=Complete_math_exercises, expiryDate=2025-12-26, status=TODO]
+> add Call_mom Wish_her_happy_birthday 27.12.2025
+Create task: TaskDto[id=3, name=Call_mom, description=Wish_her_happy_birthday, expiryDate=2025-12-27, status=TODO]
+> add Fix_bug Fix_pagination_in_task_manager 30.12.2025
+Create task: TaskDto[id=4, name=Fix_bug, description=Fix_pagination_in_task_manager, expiryDate=2025-12-30, status=TODO]
+> add Read_book Read_Clean_Code_chapter_5 25.12.2025
+Create task: TaskDto[id=5, name=Read_book, description=Read_Clean_Code_chapter_5, expiryDate=2025-12-25, status=TODO]
+> add Workout Go_to_gym_for_cardio 25.12.2025
+Create task: TaskDto[id=6, name=Workout, description=Go_to_gym_for_cardio, expiryDate=2025-12-25, status=TODO]
+> add Pay_bills Pay_electricity_and_internet 28.12.2025
+Create task: TaskDto[id=7, name=Pay_bills, description=Pay_electricity_and_internet, expiryDate=2025-12-28, status=TODO]
+> add Write_report Write_quarterly_report 31.12.2025
+Create task: TaskDto[id=8, name=Write_report, description=Write_quarterly_report, expiryDate=2025-12-31, status=TODO]
+> add Clean_room Deep_clean_and_organize 27.12.2025
+Create task: TaskDto[id=9, name=Clean_room, description=Deep_clean_and_organize, expiryDate=2025-12-27, status=TODO]
+> add Dentist_appointment Regular_checkup 29.12.2025
+Create task: TaskDto[id=10, name=Dentist_appointment, description=Regular_checkup, expiryDate=2025-12-29, status=TODO]
+> list
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+> edit 1 s=IN_PROGRESS
+Update task: TaskDto[id=null, name=null, description=null, expiryDate=null, status=IN_PROGRESS]
+> edit 2 n=Finish_all_homework d=Complete_math_and_physics s=IN_PROGRESS
+Update task: TaskDto[id=null, name=Finish_all_homework, description=Complete_math_and_physics, expiryDate=null, status=IN_PROGRESS]
+> edit 2 n=Finish_all_homework d=Complete_math_and_physics s=
+Update task: TaskDto[id=null, name=Finish_all_homework, description=Complete_math_and_physics, expiryDate=null, status=null]
+> edit 3 e=21.12.2025
+Update task: TaskDto[id=null, name=null, description=null, expiryDate=2025-12-21, status=null]
+> edit 4 n=Fix_critical_bug d=Fix_pagination_bug_urgently e=29.12.2025 s=IN_PROGRESS
+Update task: TaskDto[id=null, name=Fix_critical_bug, description=Fix_pagination_bug_urgently, expiryDate=2025-12-29, status=IN_PROGRESS]
+> list
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> filter TODO
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+> filter IN_PROGRESS
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> sort expiry_date ASC
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> sort expiry_date DESC
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> sort status ASC
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> sort status DESC
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> filter TODO expiry_date ASC
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+> filter IN_PROGRESS expiry_date DESC
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> list
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> next
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+> next
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> prev
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> prev
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            IN_PROGRESS    
+> remove 1
+Remove task:TaskDto[id=null, name=null, description=null, expiryDate=null, status=IN_PROGRESS]
+> remove 2
+Remove task:TaskDto[id=null, name=Finish_all_homework, description=Complete_math_and_physics, expiryDate=null, status=null]
+> list
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+> remove 999
+NoSuchTaskException: No task with id 999
+> edit 999 n=Test
+NoSuchTaskException: No task with id 999
+> add Test_task Description 2025-12-15
+WrongDateFormatException: Date format expected to be dd.mm.yyyy but got 2025-12-15
+> edit 3 s=INVALID_STATUS
+RequiredTaskParamsException: task expected filter way to be one of required values, but got: INVALID_STATUS
+> add Urgent_task This_is_urgent 20.12.2025
+WrongDateException: Date excepted to be after today, but got 2025-12-20
+> list
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+> edit 3 s=DONE
+Update task: TaskDto[id=null, name=null, description=null, expiryDate=null, status=DONE]
+> edit 5 s=DONE
+Update task: TaskDto[id=null, name=null, description=null, expiryDate=null, status=DONE]
+> edit 6 s=IN_PROGRESS
+Update task: TaskDto[id=null, name=null, description=null, expiryDate=null, status=IN_PROGRESS]
+> edit 7 s=DONE
+Update task: TaskDto[id=null, name=null, description=null, expiryDate=null, status=DONE]
+> filter DONE
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            DONE           
+null                                                      null            DONE           
+null                                                      null            DONE           
+> list
+ID    Name                 Description                    Expiry Date     Status         
+------------------------------------------------------------------------------------------
+null                                                      null            DONE           
+null                                                      null            DONE           
+null                                                      null            IN_PROGRESS    
+null                                                      null            DONE           
+> exit
